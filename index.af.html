@@ -75,6 +75,11 @@
     /* The header rides transparent over the dark hero, which is where keyboard focus
        first lands; once it washes to cream the dark inner ring only gains contrast. */
     #pc-nav{--pc-focus-inner:var(--hs-ground);--pc-focus-outer:var(--hs-goldb);}
+    /* The header's shade (29 Nov 2026): a soft gradient in the header's own ground colour behind its text, so the
+       text stays readable while a picture passes under it (the arch, the portrait, the film). Over dark sections it
+       is dark; over the reading sections it is cream on cream and is not seen. No script: it reads the same
+       --pc-focus-inner that the header's script already sets for the focus ring. */
+    #pc-nav::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,color-mix(in srgb,var(--pc-focus-inner) 90%,transparent) 0%,color-mix(in srgb,var(--pc-focus-inner) 62%,transparent) 62%,transparent 100%);}
     a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:none;box-shadow:0 0 0 2px var(--pc-focus-inner),0 0 0 4px var(--pc-focus-outer);border-radius:4px;}
     /* hover states (from prototype style-hover attributes) — gated to real pointers
        (Homestyle rule 13) so touch never latches a hover it cannot release. */
