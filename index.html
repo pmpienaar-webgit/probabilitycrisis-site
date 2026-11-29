@@ -141,17 +141,19 @@
     .pc-byline-name{font-family:var(--hs-serif);font-weight:700;font-size:1.02rem;line-height:1.25;color:var(--hs-on-dark);margin:0;}
     .pc-byline-line{font-family:var(--hs-sans);font-size:0.84rem;line-height:1.45;color:var(--hs-on-dark-2);margin:3px 0 0;}
     .pc-hero-act{margin:clamp(26px,3vw,32px) auto 0;}
+    /* The six-part line on the first screen: the same words as the Engage section's label, read from it at build time. */
+    .pc-hero-cat{font-family:var(--hs-sans);font-weight:700;font-size:0.8rem;line-height:1.45;letter-spacing:0.03em;color:var(--hs-goldb);margin:16px auto 0;max-width:60rem;text-wrap:balance;}
     .pc-hero-mail{margin:16px auto 0;font-family:var(--hs-sans);font-size:0.9rem;line-height:1.5;}
     .pc-hero-mail a{color:var(--hs-on-dark-2);border-bottom:1px solid rgba(240,233,220,0.3);padding-bottom:2px;}
     @media (max-width:700px){
-      .pc-hero-seal{margin-bottom:14px;}
-      .pc-hero-seal svg{width:36px;height:36px;}
+      .pc-hero-seal{display:none;}
       .pc-hero-rule{margin-top:20px;}
       .pc-hero-result{margin-top:16px;}
       .pc-byline{gap:12px;margin-top:14px;}
       .pc-byline-pic{padding:0;}
       .pc-byline-name{font-size:0.96rem;}
       .pc-byline-line{font-size:0.8rem;line-height:1.38;margin-top:2px;}
+      .pc-hero-cat{font-size:0.76rem;margin-top:10px;}
       .pc-hero-act{margin-top:12px;}
     }
     /* First-screen polish (25 Nov 2026). Phones (600px and narrower): the drawing sits at half strength so its
@@ -358,6 +360,7 @@
       <h1 style="font-family:var(--hs-serif); font-weight:800; font-size:clamp(2.5rem,7vw,4.6rem); line-height:1.06; letter-spacing:-0.018em; color:var(--hs-on-dark); margin:24px auto 0; max-width:26ch; text-wrap:balance;">Companies get stuck. I find the spot where a small push gets everything <em style="font-style:italic; font-weight:800; color:var(--hs-goldb);">moving.</em></h1>
       <div class="pc-hero-rule"></div>
       <p class="pc-hero-result">The result is something you can point at: the decision signed, the contract awarded, the date held.</p>
+      <p class="pc-hero-cat">Advisory (Strategy, Management, Operations, Procurement, Commercial, and Negotiation)</p>
       <div class="pc-byline">
         <picture class="pc-byline-pic">
           <source type="image/webp" srcset="assets/michael-pienaar-portrait.webp" width="560" height="700">
