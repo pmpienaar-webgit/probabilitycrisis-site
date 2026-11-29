@@ -238,6 +238,23 @@
     .pc-film-v{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:1280/716;background:var(--hs-ground);border:1px solid var(--hs-hair);border-radius:6px;}
     .pc-film-cap{font-family:var(--hs-sans);font-size:clamp(1rem,0.4vw+0.92rem,1.1rem);line-height:1.6;color:var(--hs-ink2);margin:18px 0 0;max-width:60ch;}
     .pc-film-credit{font-family:var(--hs-sans);font-size:0.72rem;line-height:1.5;color:var(--hs-gray);margin:6px 0 0;}
+    /* The arch picture that opens the contact section (29 Nov 2026): a generated picture, as decoration, so the
+       figure is hidden from screen readers and the <img> has empty alt. The fade and the keying-out of the picture's
+       own dark ground are in the files (WebP with transparency; a flat JPEG over the ground for old browsers).
+       The negative margins cancel the section's top and side padding. The band is capped at 320px high and keeps
+       the arch at the lower right; the width and height attributes hold its space so nothing jumps. */
+    .pc-arch{position:relative;z-index:1;margin:calc(-1 * clamp(82px,11vw,134px)) calc(-1 * clamp(22px,5vw,40px)) clamp(22px,3.4vw,40px);}
+    .pc-arch picture{display:block;line-height:0;}
+    .pc-arch img{display:block;width:100%;height:auto;max-height:320px;object-fit:contain;object-position:100% 100%;}
+    .pc-arch figcaption{font-family:var(--hs-sans);font-size:0.72rem;line-height:1.5;color:var(--hs-on-dark-2);text-align:center;margin:4px 0 0;padding:0 clamp(22px,5vw,40px);}
+    /* The portrait's frame, study D (29 Nov 2026): a drawn crown in an inline SVG laid over the picture. The padding
+       is 15/320 of the width and there is no border, so the box is always 320 by 392.5, the drawing's own
+       proportions, at every width; the lines stay hairline (non-scaling stroke). */
+    .pc-why-frame{position:relative;display:block;width:100%;max-width:320px;margin:26px 0 0;}
+    .pc-why-frame .pc-why-pic{margin:0;max-width:none;padding:4.6875%;border:0;}
+    .pc-why-frame svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;}
+    .pc-why-frame svg *{vector-effect:non-scaling-stroke;}
+    @media (min-width:960px){.pc-why-frame{grid-area:pic;align-self:center;margin:0;}}
 </style>
 <style>
     /* ============================================================
@@ -558,10 +575,13 @@
     <div class="pc-why-in" data-reveal>
       <h2 class="pc-why-eyebrow" id="pc-why-h">我为什么做这件事</h2>
       <div class="pc-why-rule"></div>
+      <div class="pc-why-frame">
       <picture class="pc-why-pic">
         <source type="image/webp" srcset="assets/michael-pienaar-portrait.webp" width="560" height="700">
         <img src="assets/michael-pienaar-portrait.jpg" width="560" height="700" loading="lazy" decoding="async" alt="Michael Pienaar 在一面壁画前">
       </picture>
+      <svg viewBox="0 0 320 392.5" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#e0b870" stroke-width="1"><path d="M0.5,392.0 V160 A159.5,159.5 0 0 1 319.5,160 V392.0 Z"></path><path d="M14.5,392.0 V160 A145.5,145.5 0 0 1 305.5,160 V392.0" opacity="0.4"></path><line x1="127.27" y1="18.23" x2="124.12" y2="4.59" opacity="0.5"></line><line x1="192.73" y1="18.23" x2="195.88" y2="4.59" opacity="0.5"></line><line x1="103.15" y1="26.07" x2="97.68" y2="13.18" opacity="0.3"></line><line x1="216.85" y1="26.07" x2="222.32" y2="13.18" opacity="0.3"></line><line x1="80.76" y1="37.97" x2="73.13" y2="26.23" opacity="0.14"></line><line x1="239.24" y1="37.97" x2="246.87" y2="26.23" opacity="0.14"></line></g><polygon points="153.00,16.50 149.00,-11.50 171.00,-11.50 167.00,16.50" fill="#16130f" stroke="#16130f" stroke-width="3.2" stroke-linejoin="miter"></polygon><polygon points="153.00,16.50 149.00,-11.50 171.00,-11.50 167.00,16.50" fill="#e0b870" fill-opacity="0.3" stroke="#e0b870" stroke-width="1" stroke-linejoin="miter"></polygon></svg>
+      </div>
       <div class="pc-why-txt">
         <p class="pc-why-route">我是个搞财务的，后来却进了大型零售业。二十多年前，我从快消品行业的财务工作起步，之后转入食品制造业，再后来为中型企业做 ERP 咨询和业务分析。在大型零售业，我的工作横跨财务、业务系统、运营、供应链和商务谈判，还主管过数十亿兰特级别的间接采购。一路走来，我学到了很多很多，其中大部分是吃了苦头才学会的。如今我经营 The Probability Crisis，一家顾问工作室。</p>
         <p class="pc-why-body">在好几个行业里，我见过太多值得做的工作停在原地，只等一个决定。找到那个决定，并促成它，是我会做的事里最有用的一件。</p>
@@ -837,6 +857,15 @@
   <!-- ============ CONTACT · Midnight close ============ -->
   <section id="contact" data-ground="dark" style="position:relative; overflow:hidden; background:var(--hs-ground); color:var(--hs-on-dark); padding:clamp(82px,11vw,134px) clamp(22px,5vw,40px) clamp(44px,6vw,60px); text-align:center;">
     <div aria-hidden="true" style="position:absolute; top:-50px; left:50%; width:min(760px,120vw); height:480px; transform:translateX(-50%); background:radial-gradient(ellipse at top, rgba(224,184,112,0.13), transparent 66%); pointer-events:none;"></div>
+    <figure class="pc-arch" aria-hidden="true">
+      <picture>
+        <source media="(min-width:700px)" type="image/webp" srcset="assets/arch-desk-1440.webp 1440w, assets/arch-desk-2496.webp 2496w" sizes="100vw" width="1440" height="320">
+        <source media="(min-width:700px)" type="image/jpeg" srcset="assets/arch-desk-1440.jpg 1440w, assets/arch-desk-2496.jpg 2496w" sizes="100vw" width="1440" height="320">
+        <source type="image/webp" srcset="assets/arch-phone-750.webp 750w, assets/arch-phone-1125.webp 1125w" sizes="100vw" width="750" height="400">
+        <img src="assets/arch-phone-750.jpg" srcset="assets/arch-phone-750.jpg 750w, assets/arch-phone-1125.jpg 1125w" sizes="100vw" width="750" height="400" alt="" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>图片由 AI 工具生成。</figcaption>
+    </figure>
     <div data-reveal style="position:relative; z-index:1; max-width:760px; margin:0 auto;">
       <div style="font-weight:700; font-size:12px; letter-spacing:0.3em; text-transform:uppercase; color:var(--hs-goldb);">联系</div>
       <h2 style="font-family:var(--hs-serif); font-weight:800; font-size:clamp(2.5rem,6.6vw,3.7rem); line-height:1.04; letter-spacing:-0.018em; color:var(--hs-on-dark); margin:14px 0 0;">Michael Pienaar</h2>

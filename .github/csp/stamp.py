@@ -38,7 +38,7 @@ re-stamp all pages)
   style-src   'unsafe-inline'   the pages style themselves inline by design
   img-src     'self' data:  the favicon and any CSS image are data: URIs; the
                             pictures in assets/ (the portrait, the film's
-                            poster) are same-site files
+                            poster, the arch picture) are same-site files
   font-src    data:         the fonts are embedded base64
   connect-src 'none'        no fetch / XHR / beacon / WebSocket — ever
   media-src   per page      'self' on the pages in MEDIA_PAGES (the three home
