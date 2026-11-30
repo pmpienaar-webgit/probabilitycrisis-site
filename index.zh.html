@@ -253,7 +253,8 @@
     .pc-arch{position:relative;z-index:1;margin:calc(-1 * clamp(82px,11vw,134px)) calc(-1 * clamp(22px,5vw,40px)) clamp(22px,3.4vw,40px);}
     .pc-arch picture{display:block;line-height:0;}
     .pc-arch img{display:block;width:100%;height:auto;max-height:320px;object-fit:contain;object-position:100% 100%;}
-    .pc-arch figcaption{font-family:var(--hs-sans);font-size:0.72rem;line-height:1.5;color:var(--hs-on-dark-2);text-align:center;margin:4px 0 0;padding:0 clamp(22px,5vw,40px);}
+    /* The arch picture's credit stands under the seal at the foot of the contact section (30 Nov 2026), naming the picture. */
+    .pc-foot-credit{font-family:var(--hs-sans);font-size:0.72rem;line-height:1.5;color:var(--hs-on-dark-2);margin:8px 0 0;}
     /* The portrait's frame, study D (29 Nov 2026): a drawn crown in an inline SVG laid over the picture. The padding
        is 15/320 of the width and there is no border, so the box is always 320 by 392.5, the drawing's own
        proportions, at every width; the lines stay hairline (non-scaling stroke). */
@@ -872,7 +873,6 @@
         <source type="image/webp" srcset="assets/arch-phone-750.webp 750w, assets/arch-phone-1125.webp 1125w" sizes="100vw" width="750" height="400">
         <img src="assets/arch-phone-750.jpg" srcset="assets/arch-phone-750.jpg 750w, assets/arch-phone-1125.jpg 1125w" sizes="100vw" width="750" height="400" alt="" loading="lazy" decoding="async">
       </picture>
-      <figcaption>由 AI 工具生成。</figcaption>
     </figure>
     <div data-reveal style="position:relative; z-index:1; max-width:760px; margin:0 auto;">
       <div style="font-weight:700; font-size:12px; letter-spacing:0.3em; text-transform:uppercase; color:var(--hs-goldb);">联系</div>
@@ -890,9 +890,12 @@
     </div>
 
     <div style="position:relative; z-index:1; max-width:1000px; margin:clamp(56px,8vw,84px) auto 0; padding-top:clamp(26px,4vw,36px); border-top:1px solid rgba(240,233,220,0.12); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; text-align:left;">
-      <div style="display:flex; align-items:center; gap:13px;">
-        <svg width="36" height="36" viewBox="0 0 96 96" role="img" aria-label="The Probability Crisis 徽记"><circle cx="48" cy="48" r="44" fill="#b23a2e"></circle><circle cx="48" cy="48" r="36" fill="none" stroke="#f0e4cc" stroke-width="0.8" opacity="0.45"></circle><path d="M28,64 C42,62 56,60 70,58" stroke="#e8dcc4" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7"></path><path d="M28,64 C40,58 50,46 68,26" stroke="#f4ecd8" stroke-width="3.6" fill="none" stroke-linecap="round"></path><circle cx="28" cy="64" r="2.4" fill="#e8dcc4"></circle><circle cx="70" cy="58" r="2.6" fill="#e8dcc4" opacity="0.7"></circle><circle cx="68" cy="26" r="4" fill="#f4ecd8"></circle></svg>
-        <span style="font-weight:700; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--hs-on-dark-2);">The Probability Crisis</span>
+      <div>
+        <div style="display:flex; align-items:center; gap:13px;">
+          <svg width="36" height="36" viewBox="0 0 96 96" role="img" aria-label="The Probability Crisis 徽记"><circle cx="48" cy="48" r="44" fill="#b23a2e"></circle><circle cx="48" cy="48" r="36" fill="none" stroke="#f0e4cc" stroke-width="0.8" opacity="0.45"></circle><path d="M28,64 C42,62 56,60 70,58" stroke="#e8dcc4" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7"></path><path d="M28,64 C40,58 50,46 68,26" stroke="#f4ecd8" stroke-width="3.6" fill="none" stroke-linecap="round"></path><circle cx="28" cy="64" r="2.4" fill="#e8dcc4"></circle><circle cx="70" cy="58" r="2.6" fill="#e8dcc4" opacity="0.7"></circle><circle cx="68" cy="26" r="4" fill="#f4ecd8"></circle></svg>
+          <span style="font-weight:700; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--hs-on-dark-2);">The Probability Crisis</span>
+        </div>
+        <p class="pc-foot-credit">拱心石拱门图片由 AI 工具生成。</p>
       </div>
       <div style="font-weight:700; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--hs-goldlbl-d); line-height:1.9; text-align:right;">设计于开普敦 · <span style="font-style:italic; text-transform:none; letter-spacing:0.02em; font-weight:400; font-family:var(--hs-text); color:var(--hs-on-dark-2); font-size:1.15em;">Mellivora capensis</span> 的国度<br>© 2026 The Probability Crisis · Michael Pienaar</div>
     </div>
