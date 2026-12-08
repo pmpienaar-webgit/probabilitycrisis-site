@@ -59,3 +59,13 @@ clone must reinstall this script beside the hook.
 Pages deploys have failed transiently before. After a push: check the run
 verdict via the Actions API, then live-verify the changed bytes off the wire.
 Silence is not success.
+
+## A clean audit says what it saw — by hand; no hook checks this
+
+A default accessibility audit (Lighthouse, say) scores only what is drawn at
+load. Here it misses every `[data-reveal]` block below the first screenful
+(held at opacity 0 until scrolled to) and three of a keystone-read page's
+four screens. No score counts until the set-up that gave it has flagged the
+ten contrast failures on the home page of 12 July 2026 (`3da76ed`), where a
+default run flags none (proven 2026-12-08). Follow `.github/a11y/AUDIT.md`,
+and report with the score what was not examined.
