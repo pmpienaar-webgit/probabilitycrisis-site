@@ -4,6 +4,7 @@
 
 ## Operating knowledge
 - **Publish = push.** No separate deploy step. Live in ~90s; CDN caches 10 min (hard-refresh to verify).
+- **The push is locked on purpose.** The working clone's push address is a dummy, so a plain `git push` fails. The steps to push are in `CLAUDE.md`, under "The push is locked on purpose"; follow them there, in full. On this point `CLAUDE.md` is the fuller text and governs.
 - **Transient deploy failures are a known GitHub Pages behaviour** (build succeeds, "Deploy to GitHub Pages" step fails — 3 occurrences 2026-07-03/04). Remedy: empty commit to retrigger. Watchers should check the RUN VERDICT via the Actions API, not just poll content — silence is not success.
 - **Source of truth chain:** **this repo is the source of truth, and the only copy of the pages.** The deploy mirrors that used to sit in `Prob Crisis\Website\` were retired on 2026-11-26: the pages need `assets\` to render, so a page-only copy cannot be faithful. `Prob Crisis\Website\WHERE THE SITE LIVES.md` names the one HTML master of each PDF.
 - **PDFs are compiled artifacts** — edit the HTML source, re-render via Chrome headless `--print-to-pdf` (ABSOLUTE paths — relative output paths fail silently), then copy here. `what-i-do.pdf` = the boutique edition (house standard: dark full-bleed cover, cream full-bleed body). `profile.pdf` = the one-pager (30-Second-Gate + Barrage certified). The pre-push hook reads the text inside every tracked PDF before a push (see `CLAUDE.md`).

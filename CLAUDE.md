@@ -31,6 +31,34 @@ closed: a PDF it cannot open or read also stops the push (proven 2026-11-25 by
 refusing a planted number, a planted phone link and a corrupt file). A fresh
 clone must reinstall this script beside the hook.
 
+## The push is locked on purpose
+
+In the working clone, `remote.origin.pushurl` is set to a dummy address, so a
+plain `git push` fails with "remote helper 'no-push' aborted session". The
+dummy is deliberate, not a fault: it makes every push a deliberate act. The
+dummy is local and unversioned; a fresh clone does not have it.
+
+Do not push without Michael's word for that push. Push `main` only; never use
+`--all`, `--mirror` or `--force`.
+
+1. Read the dummy: `git config --get remote.origin.pushurl`. Write the value
+   it prints into your reply before going on. If it prints nothing, stop and
+   tell Michael: the dummy is missing.
+2. Remove the dummy: `git config --unset remote.origin.pushurl`.
+3. Push: `git push origin main:main`. The pre-push hook runs here.
+4. Set the dummy back, the value from step 1 in double quotes and without
+   angle brackets: `git config remote.origin.pushurl "<value>"`.
+5. Read the dummy again with the command in step 1. It must print the value
+   from step 1. If it does not, repeat step 4; if it still does not, stop and
+   tell Michael.
+
+Do steps 4 and 5 after step 2 in every case: the push passed, the hook
+refused it, or GitHub rejected it. If the hook refused, fix what it names
+after step 5 and start again at step 1. If GitHub rejected the push because
+the branch is behind, stop after step 5 and tell Michael; do not merge, rebase
+or force without his word. After a push that passed, go to "Verification is
+the Actions verdict" below.
+
 ## Standing promises — published, so breaking them is outward
 
 - **Nothing leaves the page.** The CSP is hash-based with `connect-src 'none'`:
